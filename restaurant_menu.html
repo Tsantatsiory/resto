@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nonna's Kitchen - Authentic Italian Cuisine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #FFF8F0;
+            --terracotta: #C85C3C;
+            --deep-olive: #5C6E3E;
+            --gold: #D4A574;
+            --charcoal: #2A2A2A;
+            --warm-white: #FFFCF8;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background-color: var(--cream);
+            color: var(--charcoal);
+            line-height: 1.6;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,.02) 2px, rgba(0,0,0,.02) 4px),
+                linear-gradient(90deg, var(--cream) 0%, #FFF5E8 100%);
+        }
+
+        /* Header Styling */
+        header {
+            background: linear-gradient(135deg, var(--terracotta) 0%, #A84C2E 100%);
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grain" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse"><rect width="100" height="100" fill="transparent"/><circle cx="1" cy="1" r="1" fill="rgba(255,255,255,0.05)"/><circle cx="50" cy="50" r="1" fill="rgba(255,255,255,0.05)"/><circle cx="25" cy="75" r="1" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.4;
+        }
+
+        #header-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid var(--warm-white);
+            object-fit: cover;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            animation: fadeInScale 1s ease-out;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: var(--warm-white);
+            font-weight: 700;
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 4px 8px rgba(0,0,0,0.3);
+            margin-bottom: 0.5rem;
+            animation: slideInDown 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        nav {
+            position: relative;
+            z-index: 1;
+            margin-top: 2rem;
+            animation: fadeIn 1s ease-out 0.4s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        nav a {
+            color: var(--warm-white);
+            text-decoration: none;
+            margin: 0 1.5rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background-color: var(--gold);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        nav a:hover {
+            color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            margin-bottom: 5rem;
+            animation: slideInUp 0.8s ease-out;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--terracotta);
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            font-style: italic;
+        }
+
+        h2::after {
+            content: '❋';
+            display: block;
+            color: var(--deep-olive);
+            font-size: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Menu Items */
+        #menu {
+            background-color: var(--warm-white);
+            padding: 4rem 3rem;
+            border-radius: 8px;
+            box-shadow: 0 12px 48px rgba(0,0,0,0.08);
+            border: 1px solid rgba(200, 92, 60, 0.1);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        article {
+            background-color: var(--cream);
+            padding: 2rem;
+            border-radius: 6px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        article::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--terracotta), var(--gold));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        article:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 40px rgba(200, 92, 60, 0.15);
+            border-color: var(--gold);
+        }
+
+        article:hover::before {
+            transform: scaleX(1);
+        }
+
+        article img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+            transition: transform 0.4s ease;
+        }
+
+        article:hover img {
+            transform: scale(1.05);
+        }
+
+        h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--deep-olive);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        article p {
+            font-size: 1.1rem;
+            color: var(--charcoal);
+            line-height: 1.7;
+        }
+
+        article p em {
+            color: var(--terracotta);
+            font-weight: 600;
+            font-style: italic;
+        }
+
+        /* Order Form */
+        #order-form {
+            background: linear-gradient(135deg, var(--warm-white) 0%, var(--cream) 100%);
+            padding: 4rem 3rem;
+            border-radius: 8px;
+            box-shadow: 0 12px 48px rgba(0,0,0,0.08);
+            border: 2px solid var(--gold);
+        }
+
+        form {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+        .form-group:nth-child(1) { animation-delay: 0.1s; }
+        .form-group:nth-child(2) { animation-delay: 0.2s; }
+        .form-group:nth-child(3) { animation-delay: 0.3s; }
+        .form-group:nth-child(4) { animation-delay: 0.4s; }
+        .form-group:nth-child(5) { animation-delay: 0.5s; }
+        .form-group:nth-child(6) { animation-delay: 0.6s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        label {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--deep-olive);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 0.8rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            border: 2px solid var(--gold);
+            border-radius: 4px;
+            background-color: var(--warm-white);
+            transition: all 0.3s ease;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: var(--terracotta);
+            box-shadow: 0 0 0 3px rgba(200, 92, 60, 0.1);
+        }
+
+        .checkbox-group,
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-top: 0.8rem;
+        }
+
+        .checkbox-group label,
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-weight: 400;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .checkbox-group label:hover,
+        .radio-group label:hover {
+            color: var(--terracotta);
+        }
+
+        input[type="checkbox"],
+        input[type="radio"] {
+            margin-right: 0.8rem;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: var(--terracotta);
+        }
+
+        textarea {
+            width: 100%;
+            padding: 1rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            border: 2px solid var(--gold);
+            border-radius: 4px;
+            background-color: var(--warm-white);
+            resize: vertical;
+            min-height: 100px;
+            transition: all 0.3s ease;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--terracotta);
+            box-shadow: 0 0 0 3px rgba(200, 92, 60, 0.1);
+        }
+
+        input[type="submit"] {
+            width: 100%;
+            padding: 1.2rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--warm-white);
+            background: linear-gradient(135deg, var(--terracotta) 0%, var(--deep-olive) 100%);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(200, 92, 60, 0.3);
+            margin-top: 1rem;
+        }
+
+        input[type="submit"]:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(200, 92, 60, 0.4);
+            background: linear-gradient(135deg, var(--deep-olive) 0%, var(--terracotta) 100%);
+        }
+
+        input[type="submit"]:active {
+            transform: translateY(-1px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--charcoal);
+            color: var(--cream);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            font-size: 1.1rem;
+            font-style: italic;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            nav a {
+                display: block;
+                margin: 0.5rem 0;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            #menu,
+            #order-form {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img id="header-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Ccircle cx='100' cy='100' r='95' fill='%23FFF8F0'/%3E%3Ctext x='100' y='120' font-size='80' text-anchor='middle' fill='%23C85C3C' font-family='Georgia, serif' font-weight='bold'%3EN%3C/text%3E%3Ccircle cx='100' cy='100' r='95' fill='none' stroke='%23D4A574' stroke-width='4'/%3E%3C/svg%3E" alt="Nonna's Kitchen Logo">
+        <h1>Nonna's Kitchen</h1>
+        <nav>
+            <a href="#menu">Menu</a>
+            <a href="#order-form">Place Your Order</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="menu">
+            <h2>Menu</h2>
+            <div class="menu-grid">
+                <article>
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Cdefs%3E%3ClinearGradient id='pasta-bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23F4E4C1;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23E8D5A8;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='300' fill='url(%23pasta-bg)'/%3E%3Cellipse cx='200' cy='150' rx='120' ry='100' fill='%23C85C3C' opacity='0.8'/%3E%3Cpath d='M 150 120 Q 200 100 250 120 Q 230 150 200 180 Q 170 150 150 120' fill='%23F5DEB3'/%3E%3Cpath d='M 180 140 Q 200 130 220 140 Q 210 160 200 170 Q 190 160 180 140' fill='%23FFE4B5'/%3E%3Ccircle cx='160' cy='130' r='3' fill='%235C6E3E'/%3E%3Ccircle cx='190' cy='125' r='3' fill='%235C6E3E'/%3E%3Ccircle cx='210' cy='128' r='3' fill='%235C6E3E'/%3E%3Ccircle cx='235' cy='135' r='3' fill='%235C6E3E'/%3E%3Ctext x='200' y='250' font-size='24' text-anchor='middle' fill='%235C6E3E' font-family='Georgia, serif' font-style='italic'%3EPasta%3C/text%3E%3C/svg%3E" alt="Spaghetti Carbonara">
+                    <h3>Spaghetti Carbonara</h3>
+                    <p>Silky pasta tossed with crispy pancetta, farm-fresh eggs, and aged Pecorino Romano. A Roman classic made the traditional way. <em>$18.50</em></p>
+                </article>
+
+                <article>
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Cdefs%3E%3ClinearGradient id='pizza-bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23F0E6D2;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23E8D4B8;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='300' fill='url(%23pizza-bg)'/%3E%3Ccircle cx='200' cy='150' r='110' fill='%23E8B84D'/%3E%3Ccircle cx='200' cy='150' r='90' fill='%23C85C3C'/%3E%3Ccircle cx='170' cy='130' r='12' fill='%23A84C2E'/%3E%3Ccircle cx='220' cy='140' r='12' fill='%23A84C2E'/%3E%3Ccircle cx='190' cy='170' r='12' fill='%23A84C2E'/%3E%3Ccircle cx='230' cy='165' r='12' fill='%23A84C2E'/%3E%3Cellipse cx='200' cy='130' rx='8' ry='15' fill='%235C6E3E'/%3E%3Cellipse cx='210' cy='155' rx='8' ry='15' fill='%235C6E3E'/%3E%3Ctext x='200' y='270' font-size='24' text-anchor='middle' fill='%235C6E3E' font-family='Georgia, serif' font-style='italic'%3EMargherita%3C/text%3E%3C/svg%3E" alt="Pizza Margherita">
+                    <h3>Pizza Margherita</h3>
+                    <p>Wood-fired pizza with San Marzano tomatoes, buffalo mozzarella, fresh basil, and a drizzle of extra virgin olive oil. Simple perfection. <em>$16.00</em></p>
+                </article>
+
+                <article>
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Cdefs%3E%3ClinearGradient id='tiramisu-bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23F5F0E8;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23EBE4D8;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='300' fill='url(%23tiramisu-bg)'/%3E%3Crect x='100' y='80' width='200' height='140' rx='8' fill='%23F5DEB3'/%3E%3Crect x='100' y='80' width='200' height='30' fill='%23D4A574'/%3E%3Crect x='100' y='120' width='200' height='30' fill='%23FFF8F0'/%3E%3Crect x='100' y='160' width='200' height='30' fill='%23C9A876'/%3E%3Crect x='100' y='200' width='200' height='20' fill='%23FFF8F0'/%3E%3Crect x='100' y='200' width='200' height='3' fill='%235C4A3A'/%3E%3Ccircle cx='130' cy='95' r='2' fill='%235C4A3A' opacity='0.6'/%3E%3Ccircle cx='150' cy='92' r='2' fill='%235C4A3A' opacity='0.6'/%3E%3Ccircle cx='170' cy='97' r='2' fill='%235C4A3A' opacity='0.6'/%3E%3Ccircle cx='190' cy='93' r='2' fill='%235C4A3A' opacity='0.6'/%3E%3Ctext x='200' y='260' font-size='24' text-anchor='middle' fill='%235C6E3E' font-family='Georgia, serif' font-style='italic'%3ETiramis%C3%B9%3C/text%3E%3C/svg%3E" alt="Tiramisu">
+                    <h3>Tiramisu</h3>
+                    <p>Layers of espresso-soaked ladyfingers and velvety mascarpone cream, dusted with cocoa. Nonna's secret recipe passed down three generations. <em>$9.50</em></p>
+                </article>
+            </div>
+        </section>
+
+        <section id="order-form">
+            <h2>Place Your Order</h2>
+            <form>
+                <div class="form-group">
+                    <label for="carbonara-qty">Spaghetti Carbonara (Quantity)</label>
+                    <input type="number" id="carbonara-qty" name="carbonara-qty" min="0" value="0">
+                </div>
+
+                <div class="form-group">
+                    <label for="margherita-qty">Pizza Margherita (Quantity)</label>
+                    <input type="number" id="margherita-qty" name="margherita-qty" min="0" value="0">
+                </div>
+
+                <div class="form-group">
+                    <label for="tiramisu-qty">Tiramisu (Quantity)</label>
+                    <input type="number" id="tiramisu-qty" name="tiramisu-qty" min="0" value="0">
+                </div>
+
+                <div class="form-group">
+                    <label>Choose Your Side Dishes:</label>
+                    <div class="checkbox-group">
+                        <label>
+                            <input type="checkbox" name="sides" value="garlic-bread">
+                            Garlic Bread (+$4.50)
+                        </label>
+                        <label>
+                            <input type="checkbox" name="sides" value="caprese-salad">
+                            Caprese Salad (+$7.00)
+                        </label>
+                        <label>
+                            <input type="checkbox" name="sides" value="bruschetta">
+                            Bruschetta (+$6.50)
+                        </label>
+                        <label>
+                            <input type="checkbox" name="sides" value="olives">
+                            Marinated Olives (+$5.00)
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Select Your Beverage:</label>
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="beverage" value="water">
+                            Sparkling Water
+                        </label>
+                        <label>
+                            <input type="radio" name="beverage" value="wine">
+                            House Red Wine
+                        </label>
+                        <label>
+                            <input type="radio" name="beverage" value="espresso">
+                            Espresso
+                        </label>
+                        <label>
+                            <input type="radio" name="beverage" value="limoncello">
+                            Limoncello
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="special-requests">Special Requests or Dietary Requirements:</label>
+                    <textarea id="special-requests" name="special-requests" placeholder="Let us know about allergies, preferences, or any special instructions..."></textarea>
+                </div>
+
+                <input type="submit" value="Go To Checkout">
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>Made with love by @CodexChef</p>
+    </footer>
+</body>
+</html>
